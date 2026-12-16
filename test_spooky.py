@@ -4,7 +4,7 @@ import unittest
 
 class SpookyTest(unittest.TestCase):
     def test_something_spooky_after_delay(self):
-        time.sleep(60)
+        time.sleep(61)
         print("something spooky")
 
 
