@@ -29,6 +29,7 @@ jobs:
 # See: https://circleci.com/docs/guides/orchestrate/workflows/ & https://circleci.com/docs/reference/configuration-reference/#workflows
 workflows:
   build-workflow:
+    when: << pipeline.git.tag >> starts_with "very-important-release"
     jobs:
       - build
       - ok-to-test:
