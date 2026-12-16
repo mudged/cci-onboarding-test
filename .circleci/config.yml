@@ -30,7 +30,7 @@ jobs:
     steps:
       - run:
           name: "Random job"
-          command: "(( RANDOM % 2 == 0 ))"
+          command: "exit (( RANDOM % 2 == 0 ))"
   all-good:
     docker:
       - image: cimg/python:3.12
