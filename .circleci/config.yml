@@ -4,7 +4,7 @@ version: 2.1
 
 # Define a job to be invoked later in a workflow.
 # See: https://circleci.com/docs/guides/orchestrate/jobs-steps/#jobs-overview & https://circleci.com/docs/reference/configuration-reference/#jobs
-jobs:
+jobs: 
   build:
     docker:
       - image: cimg/python:3.12
@@ -13,6 +13,11 @@ jobs:
       - run:
           name: "Build Python app"
           command: "python -m compileall -q app.py"
+  test:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout        
       - run:
           name: "Test Python app"
           command: "python -m unittest"
@@ -23,3 +28,8 @@ workflows:
   build-workflow:
     jobs:
       - build
+      - ok-to-test:
+          type: approval
+      - test:
+          requires:
+            - ok-to-test
