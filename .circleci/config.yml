@@ -24,15 +24,36 @@ jobs:
       - run:
           name: "Test Python app"
           command: "python -m unittest"
+  random-job:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - run:
+          name: "Random job"
+          command: "(( RANDOM % 2 == 0 ))"
+  all-good:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - run:
+          name: "All good"
+          command: "echo 'All good!'"
 
 # Orchestrate jobs using workflows
 # See: https://circleci.com/docs/guides/orchestrate/workflows/ & https://circleci.com/docs/reference/configuration-reference/#workflows
 workflows:
+  against-all-oods:
+    max_auto_reruns: 4
+    jobs:
+      - random-job
+      - all-good:
+          requires:
+            - random-job
   build-workflow:
-    when:
-      matches:
-        pattern: "^very-important-release.*"
-        value: << pipeline.git.tag >>
+    # when:
+    #   matches:
+    #     pattern: "^very-important-release.*"
+    #     value: << pipeline.git.tag >>
     jobs:
       - build
       - ok-to-test:
